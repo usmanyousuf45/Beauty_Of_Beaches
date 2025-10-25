@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Zone Beaches | BeautyOfBeaches</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+      /* --- THEME VARIABLES --- */
+        :root {
+            --primary-blue: #ffffff;
+            --secondary-blue: #38cbec;
+            --text-dark: #070707;
+            --bg-light: #f8f9fa;
+            --accent-gold: #FFD700;
+            --accent-coral: #FF7F50;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary-blue) 20%, #f3f3f3 75%) !important;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 203, 236, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 123, 255, 0.1) 0%, transparent 20%);
+            background-attachment: fixed;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .navbar { 
+            background-color: rgba(9, 176, 226, 0.98) !important; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            background-color: rgba(9, 176, 226, 0.98) !important;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand { 
+            transition: transform 0.3s ease;
+            margin: -25px;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link { 
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-blue) !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            display: block;
+            pointer-events: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 203, 236, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .dropdown-item:hover::before {
+            left: 100%;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding-left: 20px;
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            bottom: -10px;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .section-heading:hover::after {
+            width: 100%;
+        }
+
+        .highlight-word {
+            color: var(--primary-blue);
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight-word::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 12px;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(56, 203, 236, 0.2);
+            z-index: -1;
+            transition: height 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .highlight-word:hover::before {
+            height: 100%;
+        }
+
+        /* --- BEACH CARD STYLES --- */
+        .beach-card {
+            border: 1px solid #398fe6;
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+            background: rgb(255, 255, 255);
+        }
+
+        .beach-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 203, 236, 0.05) 0%, rgba(0, 123, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .beach-card:hover::before {
+            opacity: 1;
+        }
+
+        .beach-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(22, 150, 235, 0.789);
+        }
+
+        .card-title-beach {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: rgb(7, 7, 7);
+            padding: 12px 0;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card-title-beach::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .beach-card:hover .card-title-beach::before {
+            left: 100%;
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .beach-card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        /* --- AD CARD STYLES --- */
+        .ad-card {
+            background: linear-gradient(135deg, #f9f9f9 20%, #2e9af9 75%);
+            border-left: 5px solid var(--primary-blue);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(7, 201, 255, 0.1) 0%, rgba(7, 176, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .ad-card:hover::before {
+            opacity: 1;
+        }
+
+        .ad-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-secondary-blue {
+            color: var(--secondary-blue) !important;
+        }
+
+        /* --- BUTTON STYLES --- */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border: none;
+            color: rgb(6, 6, 6);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #e2e2df, #161616);
+            border: none;
+            color: rgb(255, 255, 255);
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(7, 176, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-warning::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn-warning:hover::before {
+            left: 100%;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(1, 1, 1, 0.4);
+        }
+
+        /* --- BACKGROUND ELEMENTS --- */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 203, 236, 0.2) 0%, rgba(56, 203, 236, 0) 70%);
+            z-index: -1;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(56, 203, 236, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%23007bff" /></svg>');
+            background-size: cover;
+            background-position: bottom;
+            z-index: -1;
+        }
+
+
+        /* --- FOOTER --- */
+        .footer { 
+    background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%); 
+    color: white; 
+    padding: 40px 0; 
+    font-family: 'Inter', sans-serif; 
+}
+
+.footer a { 
+    color: #adb5bd; 
+    text-decoration: none; 
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--secondary-blue);
+    transition: width 0.3s ease;
+}
+
+.footer a:hover { 
+    color: var(--secondary-blue); 
+}
+
+.footer a:hover::after {
+    width: 100%;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #e3f2fd;
+    transform: translateY(-3px);
+}
+
+.footer-bottom { 
+    border-top: 1px solid #495057; 
+    padding-top: 20px; 
+    margin-top: 20px; 
+}
+
+/* Subscribe Button Styles */
+/* Subscribe Button Styles */
+/* Subscribe Button Styles */
+.Subscribe {
+    border: 2px solid var(--secondary-blue);
+    background-color: var(--secondary-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.Subscribe:hover {
+    background-color:rgb(93, 192, 245); /* Halka sa dark blue */
+    border-color:var(--secondary-blue); /* Border bhi same color */
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+    </style>
+</head>
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white" id="navbar">
+        <div class="container">
+            <a href="beaches-home.html#hero" class="navbar-brand">
+                <img src="img/Adobe Express - file.png" alt="BeautyOfBeaches Logo" style="height: 100px; width: auto;">
+                <span class="ms-2 d-none d-sm-inline fw-bold text-primary"></span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav text-center gap-3">
+                    <li class="nav-item"><a href="./beaches-home.html#hero" class="nav-link">HOME</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active text-primary" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="zonesDropdown">
+                            ZONES
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="north.html">North</a></li>
+                            <li><a class="dropdown-item" href="south.html">South</a></li>
+                            <li><a class="dropdown-item" href="east.html">East</a></li>
+                            <li><a class="dropdown-item" href="west.html">West</a></li>
+                        </ul>
+                    </li>
+                    
+                    
+                    <li class="nav-item"><a href="feedback.html" class="nav-link">FEEDBACK</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">ABOUT</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container py-5">
+            <header class="text-center mb-5 fade-in">
+                <h1 class="section-heading animate__animated animate__fadeInDown">Welcome to the <span class="highlight-word">North Zone</span></h1>
+                <p class="lead text-muted animate__animated animate__fadeInUp">Discover famous northern beaches known for their cool climates, rugged coastlines, and unique beauty.</p>
+            </header>
+        </div>
+    </div>
+
+    <section id="north-zone-content" class="container py-5">
+        <div class="row row-cols-1 row-cols-md-3 g-4 fade-in">
+            
+            <div class="col">
+                <a href="north-a.html" class="text-decoration-none">
+                    <div class="card h-100 beach-card shadow-sm">
+                        <img src="hietaranta beach/Adobe Express - file (4).jpg" class="card-img-top" alt="Finland Beaches">
+                        <div class="card-body p-0 text-center">
+                            <h4 class="card-title-beach m-0">FINLAND BEACHES</h4>
+                        </div>
+                        <div class="p-3 text-center">
+                            <p class="card-text text-muted small mb-0">Explore the shores of the Baltic Sea and northern lakes.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="north-b.html" class="text-decoration-none">
+                    <div class="card h-100 beach-card shadow-sm">
+                        <img src="nissi beaches/Adobe Express - file (8).png" class="card-img-top" alt="Cyprus Beaches">
+                        <div class="card-body p-0 text-center">
+                            <h4 class="card-title-beach m-0">CYPRUS BEACHES</h4>
+                        </div>
+                        <div class="p-3 text-center">
+                            <p class="card-text text-muted small mb-0">Mediterranean gems with crystal clear blue waters.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="north-c.html" class="text-decoration-none">
+                    <div class="card h-100 beach-card shadow-sm">
+                        <img src="/AUSTRAILIA/Cottesloe Beach/Adobe Express - file (1).png" class="card-img-top" alt="Australia Beaches">
+                        <div class="card-body p-0 text-center">
+                            <h4 class="card-title-beach m-0">AUSTRALIA BEACHES</h4>
+                        </div>
+                        <div class="p-3 text-center">
+                            <p class="card-text text-muted small mb-0">Iconic surf spots and vast sandy coastlines.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+        </div>
+        
+    </section>
+
+    <section id="additional-info" class="container py-5">
+        <div class="row fade-in">
+            <div class="col-lg-8 mb-4">
+                <h2 class="section-heading mb-4 fs-2">The <span class="highlight-word">Allure</span> of Northern Coasts</h2>
+                <p class="lead text-dark">The North Zone, generally comprising regions with higher latitudes, offers a breathtakingly different kind of beach experience compared to tropical destinations.</p>
+                <p class="text-muted">Here, you'll find beaches characterized by **dramatic cliff faces**, **dark volcanic sands**, and **cool, refreshing waters**. While sunbathing may not be the primary activity, these coastlines are famous for their **rugged, untamed beauty**, spectacular **northern lights** viewing opportunities, unique wildlife, and a rich maritime history. From the wild shores of the Nordics to the unique islands of the Atlantic, the North Zone promises an unforgettable exploration into nature's raw power.</p>
+                
+                <h3 class="mt-5 mb-3 fs-4 text-primary">Download Your North Zone Guide</h3>
+                <p class="text-muted">Get the complete details and descriptions for all North Zone beaches, including travel tips and local accommodations, available for download.</p>
+                <a href="BEACHES_FULL_GUIDE/NORTH_BEACHES_GUIDE.pdf" download class="btn btn-primary btn-lg shadow-sm">
+                <i class="fas fa-file-download me-2"></i> Download Full Guide (PDF)
+                </a>
+            </div>
+        </div>
+            
+           
+    </section>
+    
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img src="img/Adobe Express - file.png" alt="" width="auto" height="100">
+            <p class="text-white-50">Your ultimate guide to the world's most beautiful beaches. Discover, explore, and plan your perfect coastal getaway.</p>
+            <div class="social-icons mt-4">
+    <a href="https://facebook.com/yourusername" class="me-2" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://twitter.com/yourusername" class="me-2" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com/yourusername" class="me-2" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://pinterest.com/yourusername" class="me-2" target="_blank"><i class="fab fa-pinterest"></i></a>
+</div>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#hero" class="text-white-50">Home</a></li>
+              <li><a href="#zones" class="text-white-50">Zones</a></li>
+              <li><a href="#gallery" class="text-white-50">Gallery</a></li>
+              <li><a href="#ads" class="text-white-50">Advertise</a></li>
+            </ul>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Resources</h5>
+            <ul class="list-unstyled">
+              <li><a href="about.html" class="text-white-50">About Us</a></li>
+              <li><a href="contact.html" class="text-white-50">Contact</a></li>
+              <li><a href="feedback.html" class="text-white-50">Feedback</a></li>
+              
+            </ul>
+          </div>
+          
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Newsletter</h5>
+            <p class="text-white-50">Subscribe to receive updates on new beaches and travel tips.</p>
+            <form>
+              <div class="input-group mb-3">
+                <input type="email" class="form-control" placeholder="Your email address" aria-label="Email" aria-describedby="button-addon2">
+                <button class="Subscribe" type="button" id="button-addon2">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="footer-bottom text-center text-white-50 pt-4 mt-4">
+          <p>HMU Travels <br>&copy; 2025 BeautyOfBeaches. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check in case elements are already in view
+        fadeInOnScroll();
+
+        // Download button animation
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<span class="loading me-2"></span> Downloading...';
+            this.disabled = true;
+            
+            // Simulate download process
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check me-2"></i> Downloaded!';
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+
+        // Add pulse animation to social buttons on hover
+        document.addEventListener('DOMContentLoaded', function() {
+            const socialBtns = document.querySelectorAll('.social-icons a');
+            socialBtns.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.classList.add('pulse');
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.classList.remove('pulse');
+                });
+            });
+
+            // Add animation to beach cards on page load
+            const beachCards = document.querySelectorAll('.beach-card');
+            beachCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

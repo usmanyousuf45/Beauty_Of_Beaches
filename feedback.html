@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | BeautyOfBeaches</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --primary-blue: #f7f7f8;
+            --secondary-blue: #38cbec;
+            --text-dark: #343a40;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%) !important; /* Same as footer */
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+        }
+      
+      /* Smooth scrolling for the entire page */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Navbar animations */
+      /* --- NAVBAR STYLES --- */
+        .navbar { 
+            background-color: rgba(9, 176, 226, 0.95) !important; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            background-color: rgba(9, 176, 226, 0.95) !important;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand { 
+            transition: transform 0.3s ease;
+            margin: -25px;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link { 
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-blue) !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            display: block;
+            pointer-events: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 203, 236, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .dropdown-item:hover::before {
+            left: 100%;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding-left: 20px;
+        }
+
+        /* --- HEADING STYLE --- */
+        #title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            font-size: 3rem;
+            color: #000000 !important; /* Changed to black */
+            animation: fadeInDown 1s ease-out;
+        }
+
+        /* --- FEEDBACK CARD STYLE --- */
+        .feedback-box {
+            background: #000000 !important; /* Changed to black */
+            border: 1px solid #333;
+            border-radius: 16px;
+            max-width: 650px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.8s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white; /* Text color white for contrast */
+        }
+
+        .feedback-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- FORM CONTROL STYLE --- */
+        .form-control {
+            border: 1px solid #444;
+            background-color: #1a1a1a;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+            background-color: #2a2a2a;
+            transform: scale(1.02);
+            color: white;
+        }
+
+        .form-floating {
+            transition: transform 0.3s ease;
+        }
+
+        .form-floating:focus-within {
+            transform: translateY(-3px);
+        }
+
+        .form-floating label {
+            color: #ccc;
+        }
+
+        /* --- STAR RATING STYLE --- */
+        .star-rating {
+            direction: rtl;
+            display: inline-flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2rem;
+            color: #555;
+            transition: 0.3s;
+            cursor: pointer;
+            animation: fadeIn 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .star-rating label:nth-child(1) { animation-delay: 0.1s; }
+        .star-rating label:nth-child(2) { animation-delay: 0.2s; }
+        .star-rating label:nth-child(3) { animation-delay: 0.3s; }
+        .star-rating label:nth-child(4) { animation-delay: 0.4s; }
+        .star-rating label:nth-child(5) { animation-delay: 0.5s; }
+
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffc107; /* Amber/Yellow Star */
+            transform: scale(1.1);
+            text-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+        }
+        
+        /* --- SUBMIT BUTTON STYLE --- */
+        .btn-submit {
+            background: var(--primary-blue);
+            border: none;
+            color: rgb(18, 18, 18);
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-submit:hover {
+            background: #0056b3;
+            transform: scale(1.03);
+            color: white;
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.5);
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        /* --- MODAL STYLE --- */
+        .success-modal .modal-content {
+            border-radius: 12px;
+            border: none;
+            padding: 20px;
+            animation: modalPopIn 0.4s ease-out;
+        }
+
+        .footer { 
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%); 
+            color: white; 
+            padding: 40px 0; 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        .footer a { 
+            color: #adb5bd; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--secondary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .footer a:hover { 
+            color: var(--secondary-blue); 
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #e3f2fd;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-bottom { 
+            border-top: 1px solid #495057; 
+            padding-top: 20px; 
+            margin-top: 20px; 
+        }
+
+        /* Subscribe Button Styles */
+        .Subscribe {
+            border: 2px solid var(--secondary-blue);
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .Subscribe:hover {
+            background-color: rgb(93, 192, 245);
+            border-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating animation for decorative elements */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        /* Bounce animation for interactive elements */
+        .bounce:hover {
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Shimmer effect for text */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgb(238, 239, 239), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+            -webkit-background-clip : text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Wave animation for decorative elements */
+        .wave {
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .decoration-2 {
+            bottom: 20%;
+            right: 5%;
+            animation: floating 4s ease-in-out infinite reverse;
+        }
+
+        /* Form field focus animations */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .form-group.focused label {
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        /* Additional styles for black form */
+        .text-secondary-blue {
+            color: var(--secondary-blue) !important;
+        }
+
+        .border-bottom {
+            border-bottom-color: #444 !important;
+        }
+    </style>
+</head>
+<body>
+    <body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-smooth-scroll="true" class="scrollspy-example">
+
+    <!-- Decorative elements -->
+    <div class="decoration decoration-1">
+        <i class="fas fa-water fa-5x text-primary"></i>
+    </div>
+    <div class="decoration decoration-2">
+        <i class="fas fa-umbrella-beach fa-5x text-secondary-blue"></i>
+    </div>
+
+     <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white" id="navbar">
+        <div class="container">
+            <a href="./beaches-home.html#hero" class="navbar-brand">
+                <img src="img/Adobe Express - file.png" alt="BeautyOfBeaches Logo" style="height: 100px; width: auto;">
+                <span class="ms-2 d-none d-sm-inline fw-bold text-primary"></span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav text-center gap-3">
+                    <li class="nav-item"><a href="./beaches-home.html#hero" class="nav-link">HOME</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">ZONES</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="north.html">North</a></li>
+                            <li><a class="dropdown-item" href="south.html">South</a></li>
+                            <li><a class="dropdown-item" href="east.html">East</a></li>
+                            <li><a class="dropdown-item" href="west.html">West</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item"><a href="feedback.html" class="nav-link">FEEDBACK</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link ">ABOUT</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">CONTACT</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="py-5" style="background: transparent;">
+        <div class="container py-5" id="feedback">
+            <header class="text-center mb-5">
+                <h1 id="title" class="fw-bold">YOUR <span class="shimmer">FEEDBACK</span></h1>
+                <p class="lead text-white floating">"Help us improve your experience. Your opinion keeps the site pristine! 🌴"</p>
+            </header>
+
+            <div class="feedback-box mx-auto p-5">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="floatingUser" placeholder="Your Name" required>
+                            <label for="floatingUser">Your Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com" required>
+                            <label for="floatingEmail">Email address</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="fw-semibold mb-4 text-center text-secondary-blue border-bottom pb-2">Rate Your Experience</h4>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group text-center">
+                            <label class="fw-semibold d-block mb-2">Quality of Beach Content:</label>
+                            <div class="star-rating justify-content-center" id="quality-rating">
+                                <input type="radio" id="quality5" name="quality" value="5" required><label for="quality5" class="fas fa-star"></label>
+                                <input type="radio" id="quality4" name="quality" value="4"><label for="quality4" class="fas fa-star"></label>
+                                <input type="radio" id="quality3" name="quality" value="3"><label for="quality3" class="fas fa-star"></label>
+                                <input type="radio" id="quality2" name="quality" value="2"><label for="quality2" class="fas fa-star"></label>
+                                <input type="radio" id="quality1" name="quality" value="1"><label for="quality1" class="fas fa-star"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group text-center">
+                            <label class="fw-semibold d-block mb-2">Site Navigation & Design:</label>
+                            <div class="star-rating justify-content-center" id="design-rating">
+                                <input type="radio" id="design5" name="design" value="5" required><label for="design5" class="fas fa-star"></label>
+                                <input type="radio" id="design4" name="design" value="4"><label for="design4" class="fas fa-star"></label>
+                                <input type="radio" id="design3" name="design" value="3"><label for="design3" class="fas fa-star"></label>
+                                <input type="radio" id="design2" name="design" value="2"><label for="design2" class="fas fa-star"></label>
+                                <input type="radio" id="design1" name="design" value="1"><label for="design1" class="fas fa-star"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mt-4">
+                    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea" style="height: 150px" required></textarea>
+                    <label for="floatingTextarea">Your Suggestions or Comments</label>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-submit mt-5 px-5 py-2 bounce" type="button" onclick="handleSubmit()">
+                        <i class="fas fa-circle-check me-2 wave"></i> SUBMIT FEEDBACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade success-modal" id="feed-modal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5">
+                <h2 class="text-primary mb-3 fw-bold"><i class="fas fa-check-circle me-2"></i> Feedback Received!</h2>
+                <h5 class="text-dark">Thank you for helping us keep <strong>Beauty of Beaches</strong> amazing!</h5>
+                <button class="btn btn-submit mt-4 px-5 py-2 bounce" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img src="img/Adobe Express - file.png" alt="" width="auto" height="100">
+            <p class="text-white-50">Your ultimate guide to the world's most beautiful beaches. Discover, explore, and plan your perfect coastal getaway.</p>
+            <div class="social-icons mt-4">
+    <a href="https://facebook.com/yourusername" class="me-2" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://twitter.com/yourusername" class="me-2" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com/yourusername" class="me-2" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://pinterest.com/yourusername" class="me-2" target="_blank"><i class="fab fa-pinterest"></i></a>
+</div>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#hero" class="text-white-50">Home</a></li>
+              <li><a href="#zones" class="text-white-50">Zones</a></li>
+              <li><a href="#gallery" class="text-white-50">Gallery</a></li>
+              <li><a href="#ads" class="text-white-50">Advertise</a></li>
+            </ul>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Resources</h5>
+            <ul class="list-unstyled">
+              <li><a href="about.html" class="text-white-50">About Us</a></li>
+              <li><a href="contact.html" class="text-white-50">Contact</a></li>
+              <li><a href="feedback.html" class="text-white-50">Feedback</a></li>
+              
+            </ul>
+          </div>
+          
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Newsletter</h5>
+            <p class="text-white-50">Subscribe to receive updates on new beaches and travel tips.</p>
+            <form>
+              <div class="input-group mb-3">
+                <input type="email" class="form-control" placeholder="Your email address" aria-label="Email" aria-describedby="button-addon2">
+                <button class="Subscribe" type="button" id="button-addon2">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="footer-bottom text-center text-white-50 pt-4 mt-4">
+          <p> HMU Travels <br>&copy; 2025 BeautyOfBeaches. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        function handleSubmit() {
+            const name = document.getElementById("floatingUser").value.trim();
+            const email = document.getElementById("floatingEmail").value.trim();
+            const message = document.getElementById("floatingTextarea").value.trim();
+            
+            const qualityRating = document.querySelector('input[name="quality"]:checked');
+            const designRating = document.querySelector('input[name="design"]:checked');
+
+            // Form Validation
+            if (!name || !email || !message) {
+                alert("Please fill in your name, email address, and message.");
+                return;
+            }
+            
+            if (!qualityRating || !designRating) {
+                alert("Please choose from both rating categories.");
+                return;
+            }
+
+            // Show the success modal
+            const modal = new bootstrap.Modal(document.getElementById('feed-modal'));
+            modal.show();
+
+            // Optional: You can add AJAX/Fetch code here to send the data to a server.
+
+            // Optional: Reset form fields after submission (uncomment to enable)
+            // document.getElementById("floatingUser").value = "";
+            // document.getElementById("floatingEmail").value = "";
+            // document.getElementById("floatingTextarea").value = "";
+            // document.querySelectorAll('input[type="radio"]:checked').forEach(radio => radio.checked = false);
+        }
+
+        // Add focus effects to form fields
+        document.addEventListener('DOMContentLoaded', function() {
+            const formControls = document.querySelectorAll('.form-control');
+            
+            formControls.forEach(control => {
+                control.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                control.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+            });
+
+            // Add scroll animation for navbar
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

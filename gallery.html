@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - BeautyOfBeaches</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+     /* Quick inline styles for the blue and white theme */
+      :root {
+          --primary-blue: #f3f3f4; /* A nice, bright blue */
+          --secondary-blue: #38cbec; /* Lighter, more vibrant blue for accents */
+          --text-dark: #343a40;
+          --bg-light: #f8f9fa;
+      }
+      body{
+        background: linear-gradient(135deg, var(--secondary-blue) 0%,var(--secondary-blue) 75%) !important;
+      }
+      
+      /* Smooth scrolling for the entire page */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Navbar animations */
+      .navbar { 
+        background-color: rgba(9, 176, 226, 0.95) !important; 
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.374);
+        transition: all 0.4s ease;
+      }
+      
+      .navbar.scrolled {
+        background-color: rgba(9, 176, 226, 0.98) !important;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      
+      .navbar-brand { 
+        color: var(--primary-blue) !important; 
+        font-weight: 700; 
+        transition: transform 0.3s ease;
+        margin: -25px;
+      }
+      
+      .navbar-brand:hover {
+        transform: scale(1.05);
+      }
+      
+      .nav-link { 
+        color: var(--text-dark) !important; 
+        font-weight: 600; 
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--primary-blue);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      
+      .nav-link:hover { 
+        color: var(--primary-blue) !important; 
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Gallery Styles */
+      .gallery-hero {
+        background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(56, 203, 236, 0.1) 100%);
+        padding: 80px 0 40px;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .gallery-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        color: var(--primary-blue);
+        margin-bottom: 1rem;
+        font-weight: 700;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      .gallery-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-dark);
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      /* Vertical Gallery Styles */
+      .vertical-gallery {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .gallery-item {
+        margin-bottom: 60px;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+      .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+      .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+      .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+      .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+      .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+      .gallery-item:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .gallery-img-container {
+        position: relative;
+        overflow: hidden;
+        height: 400px;
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.6s ease;
+        filter: brightness(0.95);
+      }
+
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.08);
+        filter: brightness(1);
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+        display: flex;
+        align-items: flex-end;
+        padding: 30px;
+        opacity: 0;
+        transition: all 0.4s ease;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+
+      .gallery-info {
+        color: white;
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+      }
+
+      .gallery-item:hover .gallery-info {
+        transform: translateY(0);
+      }
+
+      .gallery-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .gallery-info p {
+        font-size: 1rem;
+        margin-bottom: 0;
+        opacity: 0.9;
+      }
+
+      .beach-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--secondary-blue);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .gallery-item:hover .beach-tag {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Loading Animation */
+      .gallery-loader {
+        text-align: center;
+        padding: 40px 0;
+      }
+
+      .loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--secondary-blue);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Floating Shapes */
+      .floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 203, 236, 0.2) 0%, rgba(56, 203, 236, 0) 70%);
+        z-index: -1;
+        animation: float 15s infinite ease-in-out;
+      }
+
+      .shape-1 {
+        width: 200px;
+        height: 200px;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 10%;
+        animation-delay: 5s;
+      }
+
+      .shape-3 {
+        width: 100px;
+        height: 100px;
+        bottom: 20%;
+        left: 15%;
+        animation-delay: 10s;
+      }
+
+      @keyframes float {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      /* Footer Styles */
+      .footer { 
+        background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%); 
+        color: white; 
+        padding: 40px 0; 
+        font-family: 'Inter', sans-serif; 
+      }
+
+      .footer a { 
+        color: #adb5bd; 
+        text-decoration: none; 
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .footer a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: var(--secondary-blue);
+        transition: width 0.3s ease;
+      }
+
+      .footer a:hover { 
+        color: var(--secondary-blue); 
+      }
+
+      .footer a:hover::after {
+        width: 100%;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        background-color: #e3f2fd;
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom { 
+        border-top: 1px solid #495057; 
+        padding-top: 20px; 
+        margin-top: 20px; 
+      }
+
+      /* Subscribe Button Styles */
+      .Subscribe {
+        border: 2px solid var(--secondary-blue);
+        background-color: var(--secondary-blue);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .Subscribe:hover {
+        background-color: rgb(93, 192, 245);
+        border-color: var(--secondary-blue);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Animation Keyframes */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Region Title Animations */
+      .region-title {
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        color: #378bf9;
+        margin: 60px 0 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .country-title {
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+        color: rgb(239, 241, 242);
+        margin: 40px 0 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .country-description {
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+        color: #000;
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .gallery-title {
+          font-size: 2.5rem;
+        }
+        
+        .gallery-img-container {
+          height: 300px;
+        }
+        
+        .gallery-info h3 {
+          font-size: 1.3rem;
+        }
+        
+        .region-title {
+          font-size: 1.8rem;
+        }
+        
+        .country-title {
+          font-size: 1.5rem;
+        }
+      }
+  </style>
+</head>
+<body>
+  <!-- Floating Background Shapes -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+
+  <nav class="navbar navbar-expand-lg sticky-top bg-white" id="navbar">
+    <div class="container">
+      <a href="beaches-home.html#hero" class="navbar-brand">
+        <img src="img/Adobe Express - file.png" alt="BeautyOfBeaches Logo" style="height: 100px; width: auto;">
+        <span class="ms-2 d-none d-sm-inline" style="color: black;"></span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center gap-3">
+          <li class="nav-item"><a href="beaches-home.html#hero" class="nav-link">Home</a></li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="zonesDropdown">
+              Zones
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="zonesDropdown">
+              <li><a class="dropdown-item" href="north.html">North</a></li>
+              <li><a class="dropdown-item" href="south.html">South</a></li>
+              <li><a class="dropdown-item" href="east.html">East</a></li>
+              <li><a class="dropdown-item" href="west.html">West</a></li>
+            </ul>
+          </li>
+          
+         
+          <li class="nav-item"><a href="feedback.html" class="nav-link">Feedback</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Gallery Hero Section -->
+  <section class="gallery-hero">
+    <div class="container">
+      <h1 class="gallery-title">Beach Gallery</h1>
+      <p class="gallery-subtitle">Explore the world's most stunning beaches through our curated collection of breathtaking images from around the globe.</p>
+    </div>
+  </section>
+  
+  <h1 class="region-title"><b><u>THE NORTH</u></b></h1>
+
+  <!-- Vertical Gallery Section -->
+  <section class="vertical-gallery">
+    <!-- Finland Section -->
+    <h2 class="country-title">FINLAND</h2>
+    <p class="country-description">Yyteri Beach (Pori): One of Scandinavia's longest sandy beaches, a vast expanse perfect for walks and wind sports.
+
+Hietaranta Beach (Helsinki): The city's beloved "Sand Beach," a popular local spot for swimming and picnics with a view of the harbor.
+
+Nallikari Beach (Oulu): A family-friendly beach with gentle sands and charming summer cafes near the city.
+
+Kalajoki Beach (North Ostrobothnia): Famous for its massive sand dunes, offering a unique landscape reminiscent of a desert meeting the sea.</p>
+    
+    <!-- Beach 1 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="yyteri beaches/Adobe Express - file (3).png" alt="Yyteri Beaches" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Yyteri Beaches</h3>
+            <p> FINLAND • Crystal clear waters and pristine white sand</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 2 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="hietaranta beach/Adobe Express - file (5).jpg" alt="Hietaranta Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Hietaranta Beach</h3>
+            <p>FINLAND • Crystal clear waters and pristine white sand</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 3 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="nallikari beaches/Adobe Express - file (4) (1).png" alt="Nallikari Beaches" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Nallikari Beaches</h3>
+            <p>FINLAND • Perfect spot for evening relaxation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 4 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="Kalajoen Hiekkasärkät/Adobe Express - file (3).png" alt="Kalajoen Hiekkasärkät" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Kalajoen Hiekkasärkät</h3>
+            <p>FINLAND • Lush palm trees and turquoise waters</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cyprus Section -->
+    <h2 class="country-title">CYPRUS</h2>
+    <p class="country-description">Nissi Beach: A postcard-perfect paradise with powdery white sand and stunning, crystal-clear turquoise waters.
+
+Fig Tree Bay Beach: Named after a lone fig tree, this beach boasts a small, scenic island to swim to and shallow, warm waters.
+
+Coral Bay: A sheltered, crescent-shaped cove with golden sands, ideal for families and safe swimming.
+
+Makronissos Beach: A beautiful stretch of sand and clear water, known for its ancient tombs nearby, blending history with beauty.</p>
+
+    <!-- Beach 5 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="Makronissos Beach/Adobe Express - file (3).png" alt="Makronissos Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Makronissos Beach</h3>
+            <p>CYPRUS • Secluded beach with crystal clear waters</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 6 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="CORAL BAY/Adobe Express - file (3).png" alt="CORAL BAY" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>CORAL BAY</h3>
+            <p>CYPRUS • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 7 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="FIG_TREE_BAY_BEACH/Adobe Express - file (5).png" alt="FIG TREE BAY BEACH" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>FIG TREE BAY BEACH</h3>
+            <p>CYPRUS • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 8 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="nissi beaches/Adobe Express - file (6).png" alt="NISSI BEACH" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>NISSI BEACH</h3>
+            <p>CYPRUS • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Australia Section -->
+    <h2 class="country-title">AUSTRALIA</h2>
+    <p class="country-description">Bondi Beach: The world-famous icon of Australian surf culture, a vibrant hub of activity, swimming, and sunbathing.
+
+Manly Beach: A Sydney classic, offering a relaxed vibe with excellent surfing spots and a scenic ferry ride from the city.
+
+Whitehaven Beach: Renowned for its brilliant, almost pure-white silica sand and stunning swirling patterns of turquoise water.
+
+Cottesloe Beach: Perth's elegant and refined beach, famous for its grassy terraces, stunning sunsets, and clear waters.</p>
+    
+    <!-- Beach 9 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="AUSTRAILIA/Bondi Beach/Adobe Express - file (5).png" alt="Bondi Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Bondi Beach</h3>
+            <p>AUSTRALIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 10 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="AUSTRAILIA/Manly Beach/Adobe Express - file (6).png" alt="Manly Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Manly Beach</h3>
+            <p>AUSTRALIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 11 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="AUSTRAILIA/Whitehaven Beach/Adobe Express - file (5).png" alt="Whitehaven Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Whitehaven Beach</h3>
+            <p>AUSTRALIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 12 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">North</span>
+        <img src="AUSTRAILIA/Cottesloe Beach/Adobe Express - file (8).png" alt="Cottesloe Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Cottesloe Beach</h3>
+            <p>AUSTRALIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- South Asia Region -->
+    <h1 class="region-title"><b><u>SOUTH ASIA</u></b></h1>
+    
+    <!-- Maldives Section -->
+    <h2 class="country-title">MALDIVES</h2>
+    <p class="country-description">Veligandu Island Beach: The epitome of a Maldivian dream, with overwater bungalows and a house reef teeming with life.
+
+Reethi Beach: "Reethi" means beautiful, and this beach lives up to its name with soft white sand and incredible blue lagoons.
+
+Dhigurah Beach: A long, stunning sandbank perfect for spotting whale sharks and swimming in the shallow, warm sea.</p>
+
+    <!-- Beach 13 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="./MALDIVES/Dhigurah Beach/Adobe Express - file (7).jpg" alt="Dhigurah Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Dhigurah Beach</h3>
+            <p>MALDIVES • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 14 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="MALDIVES/Reethi Beach/Adobe Express - file (7).jpg" alt="Reethi Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Reethi Beach</h3>
+            <p>MALDIVES • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 15 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="MALDIVES/Veligandu Island Beach/Adobe Express - file (8).png" alt="Veligandu Island Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Veligandu Island Beach</h3>
+            <p>MALDIVES • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 16 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="MALDIVES/Fulhadhoo Beach/Adobe Express - file (7).png" alt="Fulhadhoo Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Fulhadhoo Beach</h3>
+            <p>MALDIVES • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indonesia Section -->
+    <h2 class="country-title">INDONESIA</h2>
+    <p class="country-description">Pink Beach (Komodo): One of only a few beaches in the world with pink-hued sand, created by red coral fragments mixing with white sand.
+
+Kuta Beach (Bali): A legendary surfers' paradise and a bustling hub for sunset parties, shopping, and vibrant street life.
+
+Seminyak Beach: The sophisticated neighbor to Kuta, offering upscale beach clubs, chic bars, and golden sunset views.
+
+Ora Beach: A hidden gem in Maluku, featuring pristine waters and stunning stilt bungalows nestled in a secluded bay.</p>
+
+    <!-- Beach 17 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="INDONESIA/Kuta Beach/Adobe Express - file (4).png" alt="Kuta Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Kuta Beach</h3>
+            <p>INDONESIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 18 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="INDONESIA/Ora Beach/Adobe Express - file (14).png" alt="Ora Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Ora Beach</h3>
+            <p>INDONESIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 19 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="INDONESIA/Pink Beach/Adobe Express - file (7).png" alt="Pink Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Pink Beach</h3>
+            <p>INDONESIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 20 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="INDONESIA/Seminyak Beach/Adobe Express - file (6).png" alt="Seminyak Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Seminyak Beach</h3>
+            <p>INDONESIA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pakistan Section -->
+    <h2 class="country-title">PAKISTAN</h2>
+    <p class="country-description">Clifton Beach (Karachi): The city's most popular beach, a lively spot for camel rides, horse carts, and enjoying local street food.
+
+Hawksbay Beach (Karachi): A quieter, wider beach known for its turtle nesting sites and safer swimming conditions.
+
+Kund Malir (Balochistan): A dramatic and remote beach where rugged, golden-brown mountains plunge into the deep blue Arabian Sea.
+
+French Beach (Karachi): A secluded, clean cove popular for day trips, picnics, and escaping the city's hustle.</p>
+
+    <!-- Beach 21 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="PAKISTAN/French Beach(Karachi)/Adobe Express - file (7).png" alt="French Beach(Karachi)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>French Beach(Karachi)</h3>
+            <p>PAKISTAN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 22 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="PAKISTAN/Daran Beach, Jiwani, Balochistan/Adobe Express - file (4).jpg" alt="Daran Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Daran Beach</h3>
+            <p>PAKISTAN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 23 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="PAKISTAN/Astola Island (Haft Talar) – Balochistan/Adobe Express - file (4).jpg" alt="Astola Island (Haft Talar)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Astola Island (Haft Talar)</h3>
+            <p>PAKISTAN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 24 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">South</span>
+        <img src="PAKISTAN/karachi clifton beach/Adobe Express - file (3).jpg" alt="Clifton Beach (Karachi)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Clifton Beach (Karachi)</h3>
+            <p>PAKISTAN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle East Region -->
+    <h1 class="region-title"><b><u>MIDDLE EAST</u></b></h1>
+    
+    <!-- UAE Section -->
+    <h2 class="country-title">UAE</h2>
+    <p class="country-description">Jumeirah Beach (Dubai): A pristine urban beach offering iconic views of the Burj Al Arab and a wide range of water sports.
+
+Kite Beach (Dubai): As the name suggests, a hub for kite surfers and a vibrant, active community beach with food trucks and fitness areas.
+
+Saadiyat Beach (Abu Dhabi): A protected natural beach known for its white sands, clear waters, and occasional visiting sea turtles.
+
+Fujairah's Sandy Beach (Abu Dhabi): A serene escape on the East Coast, offering beautiful mountain backdrops and excellent snorkeling.</p>
+
+    <!-- Beach 25 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="UAE/Fujairah_s Sandy Beach (Abu Dhabi)/Fujairah_s Sandy Beach  (5) (1).png" alt="Fujairah_s Sandy Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Fujairah_s Sandy Beach</h3>
+            <p>UAE • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 26 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="UAE/Saadiyat Beach (Abu Dhabi)/Saadiyat Beach (Abu Dhabi) (4).png" alt="Saadiyat Beach (Abu Dhabi)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Saadiyat Beach (Abu Dhabi)</h3>
+            <p>UAE • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 27 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="UAE/Jumeirah Beach (Dubai)/Jumeirah Beach (5).png" alt="Jumeirah Beach (Dubai)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Jumeirah Beach (Dubai)</h3>
+            <p>UAE • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 28 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="UAE/Kite Beach (Dubai)/kite dubai (7).png" alt="Kite Beach (Dubai)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Kite Beach (Dubai)</h3>
+            <p>UAE • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Turkey Section -->
+    <h2 class="country-title">TURKEY</h2>
+    <p class="country-description">Kaputaş Beach: A breathtaking gem where a dramatic canyon meets a stunning turquoise cove, accessible by a steep staircase.
+
+İztuzu Beach: A unique and protected beach that serves as a nesting ground for loggerhead sea turtles, balancing tourism with conservation.
+
+Ölüdeniz (the Blue Lagoon): World-famous for its photogenic, calm blue waters and pebble beach, sheltered by a narrow spit of land.
+
+Butterfly Valley: A secluded beach at the foot of a steep canyon, accessible only by boat, named for the numerous species of butterflies.</p>
+
+    <!-- Beach 29 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="Turkey/Butterfly Valley/Adobe Express - file (4).jpg" alt="Butterfly Valley" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Butterfly Valley</h3>
+            <p>TURKEY • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 30 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="Turkey/Ölüdeniz (the Blue Lagoon)/Adobe Express - file (5).png" alt="Ölüdeniz (the Blue Lagoon)" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Ölüdeniz (the Blue Lagoon)</h3>
+            <p>TURKEY • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 31 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="Turkey/İztuzu Beach/Adobe Express - file (4) (1).png" alt="İztuzu Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>İztuzu Beach</h3>
+            <p>TURKEY • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 32 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="Turkey/Kaputaş Beach/Adobe Express - file (4).png" alt="Kaputaş Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Kaputaş Beach</h3>
+            <p>TURKEY • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bahrain Section -->
+    <h2 class="country-title">BAHRAIN</h2>
+    <p class="country-description">Marassi Al Bahrain Beach: A modern, man-made beach with calm, turquoise lagoons, perfect for a relaxed family day out.
+
+Al Jazayer Beach: A popular public beach on the southern coast, known for its clear waters and waterfront restaurants.
+
+Solymar Beach: A private beach resort area offering a variety of pools, water slides, and direct access to the sea.
+
+Water Garden City Beach: A tranquil urban beach in the heart of Manama, providing a peaceful retreat with a city skyline view.</p>
+
+    <!-- Beach 33 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="BAHRAIN/Al Jazayer Beach/Al Jazayer Beach (2).jpg" alt="Al Jazayer Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Al Jazayer Beach</h3>
+            <p>BAHRAIN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 34 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="BAHRAIN/Marassi Al Bahrain Beach/Marassi Al Bahrain Beach (4).png" alt="Marassi Al Bahrain Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Marassi Al Bahrain Beach</h3>
+            <p>BAHRAIN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 35 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="BAHRAIN/Solymar Beach/Solymar Beach (7).png" alt="Solymar Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Solymar Beach</h3>
+            <p>BAHRAIN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 36 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">East</span>
+        <img src="BAHRAIN/Water Garden City Beach/Water Garden City Beach (3) (1).png" alt="Water Garden City Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Water Garden City Beach</h3>
+            <p>BAHRAIN • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The West Region -->
+    <h1 class="region-title"><b><u>THE WEST</u></b></h1>
+    
+    <!-- Canada Section -->
+    <h2 class="country-title">CANADA</h2>
+    <p class="country-description">Parlee Beach (New Brunswick): Famed for having the warmest saltwater in Canada, a magnet for swimmers on the East Coast.
+
+Grand Bend Beach (Ontario): A vibrant and popular beach on Lake Huron, with a bustling main street and beautiful sunsets over the water.
+
+Long Beach, Vancouver Island: A legendary stretch of the Pacific Rim National Park, a surfer's paradise with raw, temperate rainforest beauty.</p>
+
+    <!-- Beach 37 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="Canada/Vancouver Island/Adobe Express - file (5).png" alt="Vancouver Island" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Vancouver Island</h3>
+            <p>CANADA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 38 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="Canada/Grand Bend Beach/Adobe Express - file (6).png" alt="Grand Bend Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Grand Bend Beach</h3>
+            <p>CANADA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 39 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="Canada/Long Beach/Adobe Express - file (6).png" alt="Long Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Long Beach</h3>
+            <p>CANADA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 40 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="Canada/Parlee Beach/Adobe Express - file (5).png" alt="Parlee Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Parlee Beach</h3>
+            <p>CANADA • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Zealand Section -->
+    <h2 class="country-title">NEW ZEALAND</h2>
+    <p class="country-description">Piha Beach: A powerful, wild black-sand beach on the West Coast, famous for its lion-shaped rock and legendary surf breaks.
+
+Wharariki Beach: A remote, windswept beach with dramatic rock archways, sand dunes, and often, a colony of fur seals.
+
+Ninety Mile Beach: A vast, relentless strip of sand on the North Island, which officially serves as a highway at low tide.
+
+Hahei Beach (Corrected): A beautiful white-sand beach on the Coromandel Peninsula, serving as the gateway to the famous Cathedral Cove.</p>
+
+    <!-- Beach 41 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="NEW ZEALAND/Hehei  Beach/Hehei  Beach (1).png" alt="Hehei Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Hehei Beach</h3>
+            <p>NEW ZEALAND • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 42 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="NEW ZEALAND/Ninety Mile Beach/Ninety Mile Beach (5).png" alt="Ninety Mile Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Ninety Mile Beach</h3>
+            <p>NEW ZEALAND • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 43 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="NEW ZEALAND/Piha Beach/Piha Beach (3).png" alt="Piha Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Piha Beach</h3>
+            <p>NEW ZEALAND • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 44 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="NEW ZEALAND/Wharariki Beach/Wharariki Beach (10).png" alt="Wharariki Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Wharariki Beach</h3>
+            <p>NEW ZEALAND • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UK Section -->
+    <h2 class="country-title">UK</h2>
+    <p class="country-description">Woolacombe Beach (Devon): A vast, award-winning golden sand beach in North Devon, beloved by surfers and families alike.
+
+Rhossili Bay (Wales): A spectacular and dramatic three-mile stretch of sand backed by towering cliffs, often voted one of the best in the world.
+
+Fistral Beach (Cornwall): The UK's premier surfing destination, hosting international competitions with consistent Atlantic swells.
+
+Cornwall (Various): A region synonymous with stunning beaches, from the sheltered turquoise waters of Kynance Cove to the surf hubs of Newquay.</p>
+
+    <!-- Beach 45 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="UK/Cornwall/Adobe Express - file (5).jpg" alt="Cornwall Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Cornwall Beach</h3>
+            <p>UK • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 46 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="UK/Fistral Beach/Fistral Beach (10).png" alt="Fistral Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Fistral Beach</h3>
+            <p>UK • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 47 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="UK/Rhossili Bay in Wales/Rhossili Bay in Wales (10).png" alt="Rhossili Bay in Wales" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Rhossili Bay in Wales</h3>
+            <p>UK • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beach 48 -->
+    <div class="gallery-item">
+      <div class="gallery-img-container">
+        <span class="beach-tag">West</span>
+        <img src="UK/Woolacombe Beach/Woolacombe Beach  (3).png" alt="Woolacombe Beach" class="gallery-img">
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <h3>Woolacombe Beach</h3>
+            <p>UK • Dramatic coastal landscape with unique rock formations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="gallery-loader">
+      <div class="loader"></div>
+      <p class="mt-3 text-muted">Loading more beautiful beaches...</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <img src="img/Adobe Express - file.png" alt="" width="auto" height="100">
+          <p class="text-white-50">Your ultimate guide to the world's most beautiful beaches. Discover, explore, and plan your perfect coastal getaway.</p>
+          <div class="social-icons mt-4">
+            <a href="https://facebook.com/yourusername" class="me-2" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/yourusername" class="me-2" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/yourusername" class="me-2" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://pinterest.com/yourusername" class="me-2" target="_blank"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-md-2">
+          <h5 class="text-white mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="beaches-home.html#hero" class="text-white-50">Home</a></li>
+            <li><a href="beaches-home.html#zones" class="text-white-50">Zones</a></li>
+            <li><a href="#gallery" class="text-white-50">Gallery</a></li>
+            <li><a href="beaches-home.html#ads" class="text-white-50">Advertise</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-md-2">
+          <h5 class="text-white mb-3">Resources</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="text-white-50">About Us</a></li>
+            <li><a href="contact.html" class="text-white-50">Contact</a></li>
+            <li><a href="feedback.html" class="text-white-50">Feedback</a></li>
+            
+          </ul>
+        </div>
+        
+        <div class="col-md-4">
+          <h5 class="text-white mb-3">Newsletter</h5>
+          <p class="text-white-50">Subscribe to receive updates on new beaches and travel tips.</p>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Your email address" aria-label="Email" aria-describedby="button-addon2">
+              <button class="Subscribe" type="button" id="button-addon2">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom text-center text-white-50 pt-4 mt-4">
+        <p>HMU Travels <br>&copy; 2025 BeautyOfBeaches. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Gallery image loading simulation
+    document.addEventListener('DOMContentLoaded', function() {
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const countryTitles = document.querySelectorAll('.country-title');
+      const countryDescriptions = document.querySelectorAll('.country-description');
+      const regionTitles = document.querySelectorAll('.region-title');
+      
+      // Add staggered animation to gallery items
+      galleryItems.forEach((item, index) => {
+        item.style.animationDelay = `${0.1 * (index % 6)}s`;
+      });
+      
+      // Add staggered animation to country titles
+      countryTitles.forEach((title, index) => {
+        title.style.animationDelay = `${0.1 * index}s`;
+      });
+      
+      // Add staggered animation to country descriptions
+      countryDescriptions.forEach((desc, index) => {
+        desc.style.animationDelay = `${0.1 * index + 0.2}s`;
+      });
+      
+      // Add staggered animation to region titles
+      regionTitles.forEach((title, index) => {
+        title.style.animationDelay = `${0.1 * index}s`;
+      });
+
+      // Simulate loading more content
+      setTimeout(() => {
+        document.querySelector('.gallery-loader').style.display = 'none';
+      }, 3000);
+    });
+
+    // Social media tracking
+    function trackSocialClick(platform) {
+      console.log('Social media clicked:', platform);
+      // Add your analytics tracking here
+    }
+  </script>
+</body>
+</html>

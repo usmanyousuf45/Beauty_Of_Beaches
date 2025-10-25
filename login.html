@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login / Signup | BeautyOfBeaches</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(6, 182, 212, 0.7)), 
+                  url('images/beaches2.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      width: 420px;
+      max-width: 95vw;
+      box-shadow: 0 20px 40px rgba(30, 64, 175, 0.3), 0 0 0 1px rgba(6, 182, 212, 0.2);
+      text-align: center;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      animation: waveFloat 6s ease-in-out infinite;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.8), transparent);
+      animation: waveShine 3s linear infinite;
+    }
+
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes waveShine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .logo-header {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #06b6d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    h2 {
+      margin-bottom: 2rem;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+      color: #f1f5f9;
+      text-shadow: 0 2px 4px rgba(30, 64, 175, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 14px 45px 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-size: 1rem;
+      outline: none;
+      background: #0f172a;
+      color: #f1f5f9;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 12px rgba(6, 182, 212, 0.3);
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .eye-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      user-select: none;
+      transition: all 0.3s ease;
+    }
+
+    .eye-icon:hover {
+      color: #06b6d4;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .strength {
+      text-align: left;
+      font-size: 0.85rem;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      user-select: none;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .strength.weak { color: #ef4444; }
+    .strength.medium { color: #f59e0b; }
+    .strength.strong { color: #10b981; }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #1e40af, #06b6d4);
+      color: #ffffff;
+      padding: 14px 0;
+      border: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    button:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(30, 64, 175, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .switch {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    .switch b {
+      color: #06b6d4;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .switch b:hover {
+      color: #3b82f6;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .fade-out {
+      animation: fadeOut 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-20px) scale(0.95); }
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    #remember {
+      accent-color: #06b6d4;
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-brand {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 300;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+      .container {
+        width: 95%;
+        padding: 2rem 1.5rem;
+        border-radius: 15px;
+        animation: none; /* Disable float on small screens */
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .logo-header {
+        font-size: 1.2rem;
+      }
+      
+      button {
+        font-size: 1rem;
+        padding: 12px 0;
+      }
+      
+      .eye-icon {
+        font-size: 1rem;
+        right: 12px;
+      }
+      
+      .strength {
+        font-size: 0.8rem;
+      }
+      
+      label {
+        font-size: 0.85rem;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .container {
+        width: 90%;
+        max-width: 450px;
+        padding: 2.5rem 2rem;
+      }
+      
+      h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container" id="container" role="main" aria-label="Login Form">
+    <div class="logo-header">
+      <i class="fas fa-umbrella-beach" style="color: #06b6d4;"></i>
+      BeautyOfBeaches
+    </div>
+    <h2 id="form-title">Login to Your Seaside Journey</h2>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="hidden fade-in" role="form" aria-labelledby="form-title">
+      <div class="input-group">
+        <label for="signup-username">Username</label>
+        <input type="text" id="signup-username" placeholder="Choose a unique username" autocomplete="username" required />
+      </div>
+      <div class="input-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" placeholder="Enter your email" autocomplete="email" required />
+      </div>
+      <div class="input-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" placeholder="Create a strong password" oninput="checkStrength(this.value)" autocomplete="new-password" required />
+        <i class="fas fa-eye eye-icon" onclick="togglePassword(this)" title="Toggle password visibility" aria-label="Show password"></i>
+      </div>
+      <div class="strength" id="strengthMsg" aria-live="polite"></div>
+      <div class="input-group">
+        <label for="signup-confirm">Confirm Password</label>
+        <input type="password" id="signup-confirm" placeholder="Confirm your password" autocomplete="new-password" required />
+        <i class="fas fa-eye eye-icon" onclick="togglePassword(this)" title="Toggle password visibility" aria-label="Show password"></i>
+      </div>
+      <button id="signup-btn" onclick="handleSignup()">
+        <span id="signup-loading" class="loading hidden"></span>
+        Sign Up
+      </button>
+      <div class="switch">Already have an account? <b onclick="showLogin()">Login here</b></div>
+    </div>
+
+    <!-- Login Form (default visible) -->
+    <div id="login-form" class="fade-in" role="form" aria-labelledby="form-title">
+      <div class="input-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username" required />
+      </div>
+      <div class="input-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+        <i class="fas fa-eye eye-icon" onclick="togglePassword(this)" title="Toggle password visibility" aria-label="Show password"></i>
+      </div>
+      <label>
+        <input type="checkbox" id="remember" aria-describedby="remember-desc" />
+        Remember Me
+        <span id="remember-desc" class="visually-hidden">Keep me logged in on this device</span>
+      </label>
+      <button id="login-btn" onclick="handleLogin()">
+        <span id="login-loading" class="loading hidden"></span>
+        Login
+      </button>
+      <div class="switch">New to BeautyOfBeaches? <b onclick="showSignup()">Sign up now</b></div>
+    </div>
+
+    <div class="footer-brand">
+      &copy; 2024 BeautyOfBeaches. Discover the world's shores.
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const formTitle = document.getElementById('form-title');
+    const loginBtn = document.getElementById('login-btn');
+    const signupBtn = document.getElementById('signup-btn');
+    const loginLoading = document.getElementById('login-loading');
+    const signupLoading = document.getElementById('signup-loading');
+
+    // Auto-fill username if remembered
+    window.addEventListener('load', function() {
+      const rememberedUser = localStorage.getItem("rememberedUser");
+      if (rememberedUser) {
+        document.getElementById('login-username').value = rememberedUser;
+        document.getElementById('remember').checked = true;
+      }
+    });

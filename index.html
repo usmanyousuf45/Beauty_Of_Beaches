@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stylish Signup / Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: url('/img/INDEX\ PAGE\ IMG.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: left;
+      align-items: center;
+      color: #24abe4;
+      margin-left: 50px;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 2.5rem 3rem;
+      border-radius: 15px;
+      width: 380px;
+      max-width: 90vw;
+      box-shadow: 0 0 25px#24abe4;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      color:#24abe4;
+      text-shadow: 1px 1px 10px #24abe4;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 40px 12px 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: #111;
+      color:#24abe4;
+      transition: box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    input::placeholder {
+      color: #24abe4;
+    }
+
+    input:focus {
+      box-shadow: 0 0 8px #0d75eb;
+      background: #222;
+      color: #24abe4;
+    }
+
+    .eye-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #24abe4;
+      font-size: 1.2rem;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .eye-icon:hover {
+      color: #24abe4;
+    }
+
+    .strength {
+      text-align: left;
+      font-size: 0.9rem;
+      margin-top: -0.8rem;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+
+    .strength.weak { color: #ff4d4d; }
+    .strength.medium { color: #ffa500; }
+    .strength.strong { color: #00ff7f; }
+
+    button {
+      width: 100%;
+      background: #24abe4;
+      color: black;
+      padding: 14px 0;
+      border: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover:not(:disabled) {
+      background: #24abe4;
+    }
+
+    .switch {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color:#24abe4;
+      user-select: none;
+    }
+
+    .switch b {
+      color:#24abe4;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .fade-out {
+      animation: fadeOut 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeOut {
+      from {opacity: 1; transform: translateY(0);}
+      to {opacity: 0; transform: translateY(20px);}
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      color: #24abe4;
+      user-select: none;
+    }
+
+    #remember {
+      accent-color: #24abe4;
+      cursor: pointer;
+    }
+
+
+    /* ======= Responsive CSS ======= */
+    @media (max-width: 480px) {
+      .container {
+        width: 100%;
+        padding: 1.5rem 2rem;
+        border-radius: 10px;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      button {
+        font-size: 1rem;
+        padding: 12px 0;
+      }
+      
+      .eye-icon {
+        font-size: 1rem;
+        right: 10px;
+      }
+      
+      .strength {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+      }
+      
+      label {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .container {
+        width: 90%;
+        max-width: 400px;
+        padding: 2rem 2.5rem;
+      }
+      
+      h2 {
+        font-size: 1.75rem;
+      }
+      
+      button {
+        font-size: 1.05rem;
+        padding: 13px 0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <h2 id="form-title">Welcome</h2>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="fade-in">
+      <div class="input-group">
+        <input type="text" id="signup-username" placeholder="Choose Username" autocomplete="off" />
+      </div>
+      <div class="input-group">
+        <input type="email" id="signup-email" placeholder="Email" autocomplete="off" />
+      </div>
+      <div class="input-group">
+        <input type="password" id="signup-password" placeholder="Password" oninput="checkStrength(this.value)" autocomplete="off" />
+        <span class="eye-icon" onclick="togglePassword(this)" title="Show / Hide Password">👁️</span>
+      </div>
+      <div class="strength" id="strengthMsg"></div>
+      <div class="input-group">
+        <input type="password" id="signup-confirm" placeholder="Confirm Password" autocomplete="off" />
+        <span class="eye-icon" onclick="togglePassword(this)" title="Show / Hide Password">👁️</span>
+      </div>
+      <button onclick="handleSignup()">Sign up</button>
+      <div class="switch">Already registered? <b onclick="showLogin()">Login</b></div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="hidden">
+      <div class="input-group">
+        <input type="text" id="login-username" placeholder="Username" autocomplete="off" />
+      </div>
+      <div class="input-group">
+        <input type="password" id="login-password" placeholder="Password" autocomplete="off" />
+        <span class="eye-icon" onclick="togglePassword(this)" title="Show / Hide Password">👁️</span>
+      </div>
+      <label><input type="checkbox" id="remember" /> Remember Me</label>
+      <button onclick="handleLogin()">Login</button>
+      <div class="switch">New here? <b onclick="showSignup()">Sign up</b></div>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const formTitle = document.getElementById('form-title');
+    let signupDone = false;
+
+    function showLogin() {
+      if (!signupDone) {
+        fancyAlert("⚠️ Please sign up before logging in.");
+        return;
+      }
+      fadeTransition(signupForm, loginForm);
+      formTitle.textContent = "Join Our Luxury Beaches";
+    }
+
+    function showSignup() {
+      fadeTransition(loginForm, signupForm);
+      formTitle.textContent = "Welcome",username;
+    }
+
+    function fadeTransition(hideEl, showEl) {
+      hideEl.classList.add('fade-out');
+      setTimeout(() => {
+        hideEl.classList.add('hidden');
+        hideEl.classList.remove('fade-in', 'fade-out');
+        showEl.classList.remove('hidden');
+        showEl.classList.add('fade-in');
+      }, 500);
+    }
+
+    function fancyAlert(msg) {
+      const box = document.createElement("div");
+      box.style.position = "fixed";
+      box.style.top = "20px";
+      box.style.left = "50%";
+      box.style.transform = "translateX(-50%)";
+      box.style.background = "#111";
+      box.style.color = "#24abe4";
+      box.style.padding = "1rem 2rem";
+      box.style.border = "2px solid #24abe4";
+      box.style.borderRadius = "12px";
+      box.style.boxShadow = "0 0 15px #24abe4";
+      box.style.zIndex = "1000";
+      box.style.fontSize = "1rem";
+      box.style.fontWeight = "600";
+      box.textContent = msg;
+      document.body.appendChild(box);
+      setTimeout(() => box.remove(), 3000);
+    }
+
+    function handleSignup() {
+      const username = document.getElementById('signup-username').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value.trim();
+      const confirm = document.getElementById('signup-confirm').value.trim();
+
+      if (!username || !email || !password || !confirm) {
+        fancyAlert("⚠️ Please fill all the fields.");
+        return;
+      }
+
+      if (password !== confirm) {
+        fancyAlert("❌ Passwords do not match.");
+        return;
+      }
+
+      signupDone = true;
+      fancyAlert(`✅ Welcome ${username}! You can now log in.`);
+      showLogin();
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const remember = document.getElementById('remember').checked;
+
+      if (!username || !password) {
+        fancyAlert("⚠️ Username and password required.");
+        return;
+      }
+
+      if (remember) {
+        localStorage.setItem("rememberedUser", username);
+      } else {
+        localStorage.removeItem("rememberedUser");
+      }
+
+      fancyAlert("✅ Login successful!");
+      setTimeout(() => {
+        window.location.href = "./beaches-home.html";
+      }, 1500);
+    }
+
+    function togglePassword(icon) {
+      const input = icon.previousElementSibling;
+      if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "👁️‍🗨️";
+      } else {
+        input.type = "password";
+        icon.textContent = "👁️";
+      }
+    }
+
+    function checkStrength(pass) {
+      const strength = document.getElementById("strengthMsg");
+      let msg = "", cls = "";
+      if (pass.length < 6) {
+        msg = "Weak";
+        cls = "weak";
+      } else if (pass.length < 10) {
+        msg = "Medium";
+        cls = "medium";
+      } else {
+        msg = "Strong";
+        cls = "strong";
+      }
+      strength.textContent = `Password Strength: ${msg}`;
+      strength.className = `strength ${cls}`;
+    }
+
+    window.onload = () => {
+      const remembered = localStorage.getItem("rememberedUser");
+      if (remembered) {
+        document.getElementById("login-username").value = remembered;
+        document.getElementById("remember").checked = true;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyOfBeaches | Enhanced Experience</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --primary-blue: #ffffff;
+            --secondary-blue: #38cbec;
+            --text-dark: #343a40;
+            --bg-light: #070707;
+            --accent-gold: #FFD700;
+            --accent-coral: #FF7F50;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%) !important;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 203, 236, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 123, 255, 0.1) 0%, transparent 20%);
+            background-attachment: fixed;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .navbar { 
+            background-color: rgba(9, 176, 226, 0.95) !important; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            background-color: rgba(9, 176, 226, 0.95) !important;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand { 
+            transition: transform 0.3s ease;
+            margin: -25px;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link { 
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-blue) !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            display: block;
+            pointer-events: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 203, 236, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .dropdown-item:hover::before {
+            left: 100%;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding-left: 20px;
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            bottom: -10px;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .section-heading:hover::after {
+            width: 100%;
+        }
+
+        .highlight-word {
+            color: var(--secondary-blue);
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight-word::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 12px;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(56, 203, 236, 0.2);
+            z-index: -1;
+            transition: height 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .highlight-word:hover::before {
+            height: 100%;
+        }
+
+        /* --- CARD STYLES --- */
+        .info-card {
+            background: linear-gradient(135deg, #f9f9f9 20%, #2e9af9 75%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 203, 236, 0.05) 0%, rgba(0, 123, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            transition: all 0.5s ease;
+            display: inline-block;
+        }
+
+        .info-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+            color: var(--secondary-blue);
+        }
+
+        /* --- CONTACT FORM STYLES --- */
+        .contact-card, .info-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before, .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 203, 236, 0.03) 0%, rgba(0, 123, 255, 0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .contact-card:hover::before, .info-box:hover::before {
+            opacity: 1;
+        }
+
+        .contact-card:hover, .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Control Styling */
+        .form-control {
+            border: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+
+        .form-floating {
+            position: relative;
+        }
+
+        .form-floating label {
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus + label {
+            color: var(--primary-blue);
+            transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+        }
+        
+        /* Submit Button Styling */
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border: none;
+            color: white;
+            border-radius: 50px;
+            padding: 0.75rem 2.5rem;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        /* Info Box Styling */
+        .info-box i {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            width: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .info-box .d-flex:hover i {
+            transform: scale(1.2);
+            color: var(--secondary-blue);
+        }
+
+        .social-btn {
+            transition: all 0.4s ease;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Modal Styling */
+        .success-modal .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .success-modal .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        /* --- BACKGROUND ELEMENTS --- */
+        .bg-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23007bff" opacity="0.1"></path></svg>');
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 203, 236, 0.2) 0%, rgba(56, 203, 236, 0) 70%);
+            z-index: -1;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(56, 203, 236, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%23007bff" /></svg>');
+            background-size: cover;
+            background-position: bottom;
+            z-index: -1;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" opacity="0.1"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        .btn-light, .btn-outline-light {
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-light {
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* --- FOOTER --- */
+        .footer { 
+    background: linear-gradient(135deg, var(--secondary-blue) 0%, #0a0a0a 75%); 
+    color: white; 
+    padding: 40px 0; 
+    font-family: 'Inter', sans-serif; 
+}
+
+.footer a { 
+    color: #adb5bd; 
+    text-decoration: none; 
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--secondary-blue);
+    transition: width 0.3s ease;
+}
+
+.footer a:hover { 
+    color: var(--secondary-blue); 
+}
+
+.footer a:hover::after {
+    width: 100%;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #e3f2fd;
+    transform: translateY(-3px);
+}
+
+.footer-bottom { 
+    border-top: 1px solid #495057; 
+    padding-top: 20px; 
+    margin-top: 20px; 
+}
+
+/* Subscribe Button Styles */
+/* Subscribe Button Styles */
+/* Subscribe Button Styles */
+.Subscribe {
+    border: 2px solid var(--secondary-blue);
+    background-color: var(--secondary-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.Subscribe:hover {
+    background-color:rgb(93, 192, 245); /* Halka sa dark blue */
+    border-color:var(--secondary-blue); /* Border bhi same color */
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white" id="navbar">
+        <div class="container">
+            <a href="./beaches-home.html#hero" class="navbar-brand">
+                <img src="img/Adobe Express - file.png" alt="BeautyOfBeaches Logo" style="height: 100px; width: auto;">
+                <span class="ms-2 d-none d-sm-inline fw-bold text-primary"></span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav text-center gap-3">
+                    <li class="nav-item"><a href="./beaches-home.html#hero" class="nav-link">HOME</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">ZONES</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="north.html">North</a></li>
+                            <li><a class="dropdown-item" href="south.html">South</a></li>
+                            <li><a class="dropdown-item" href="east.html">East</a></li>
+                            <li><a class="dropdown-item" href="west.html">West</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item"><a href="feedback.html" class="nav-link">FEEDBACK</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link ">ABOUT</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">CONTACT</a></li>
+                     
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Page Content -->
+    <div id="about-page" class="page-content">
+        <div class="hero-section">
+            <div class="container py-5">
+                <header class="text-center mb-5 fade-in">
+                    <h1 class="section-heading animate__animated animate__fadeInDown">🌊 About BeautyOfBeaches</h1>
+                    <p class="lead text-muted animate__animated animate__fadeInUp">Curating the world's finest coastal experiences, one zone at a time.</p>
+                </header>
+            </div>
+        </div>
+        
+        <main class="container py-5">
+            <section class="mb-5 p-4 bg-white rounded-3 shadow-sm border border-light fade-in">
+                <div  class="row align-items-center g-4" >
+                    <div class="col-lg-7">
+                        <h2 class="text-secondary-blue fw-bold mb-3">Our Mission</h2>
+                        <p class="fs-5 text-dark">
+                            <strong>BeautyOfBeaches</strong> was founded on the belief that the world's coasts offer unparalleled natural beauty and economic opportunity. Our core mission is to <strong>curate and deliver accurate, inspiring information</strong> about the world's most famous and hidden-gem beaches.
+                        </p>
+                        <p class="text-muted">
+                            We go beyond simple pictures, providing organized, zone-specific content (North, South, East, West) to help travelers easily discover destinations, find practical travel tips, understand seasonal variations, and make informed choices. By promoting responsible tourism, we aim to support local economies and preserve these natural treasures for future generations.
+                        </p>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <img src="WEB LOGO/LOGO MOCKUP.png" alt="A clean, inspiring beach image" class="img-fluid rounded-4 shadow-lg" style="max-height: 300px; object-fit: cover;">
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5 fade-in">
+                <h2 class="text-center text-primary fw-bold mb-4">What Makes Us Unique</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="info-card text-center">
+                            <i class="fas fa-globe-americas"></i>
+                            <h4 class="fw-bold text-dark">Zone-Wise Curation</h4>
+                            <p class="text-muted mb-0">Our unique <strong>North, South, East, West</strong> categorization simplifies planning, allowing you to compare beaches across vast geographic regions effortlessly.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="info-card text-center">
+                            <i class="fas fa-handshake"></i>
+                            <h4 class="fw-bold text-dark">Support Local Tourism</h4>
+                            <p class="text-muted mb-0">We actively promote local businesses and sustainable travel practices to ensure our content directly benefits the communities we feature.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="info-card text-center">
+                            <i class="fas fa-camera-retro"></i>
+                            <h4 class="fw-bold text-dark">High-Quality Visuals</h4>
+                            <p class="text-muted mb-0">Featuring stunning, high-resolution carousels and detailed descriptions to give you a true feel for the beach before you visit.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="text-center p-5 cta-section text-white rounded-4 shadow-lg fade-in">
+                <h2 class="fw-bold mb-3">Ready to find your perfect beach getaway?</h2>
+                <p class="lead mb-4">Start exploring the world's coasts today and share your feedback to help us grow.</p>
+                <a href="./beaches-home.html#zones" class="btn btn-light fw-bold me-3">Explore Zones <i class="fas fa-arrow-right ms-2"></i></a>
+                <a href="contact.html" class="btn btn-outline-light fw-bold">Contact Us</a>
+            </section>
+        </main>
+    </div>
+
+    <!-- Contact Page Content (Hidden by default) -->
+    <div id="contact-page" class="page-content" style="display: none;">
+        <div class="hero-section">
+            <div class="container py-5">
+                <header class="text-center mb-5 fade-in">
+                    <h1 class="section-heading animate__animated animate__fadeInDown">Get in Touch <i class="fas fa-comments text-secondary-blue"></i></h1>
+                    <p class="lead text-muted animate__animated animate__fadeInUp">Whether you have a partnership idea, a question, or a new beach suggestion, we're ready to listen!</p>
+                </header>
+            </div>
+        </div>
+        
+        <main class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-5 fade-in">
+                    <div class="info-box p-4">
+                        <h4 class="fw-bold mb-4 text-secondary-blue">Our Information</h4>
+                        
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-map-marker-alt me-3 mt-1"></i>
+                            <div>
+                                <p class="fw-bold mb-0">Headquarters</p>
+                                <p class="text-muted mb-0">123 Ocean View Dr, Beach City, Global Shore</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-phone-alt me-3 mt-1"></i>
+                            <div>
+                                <p class="fw-bold mb-0">Phone Number</p>
+                                <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-envelope me-3 mt-1"></i>
+                            <div>
+                                <p class="fw-bold mb-0">Email Address</p>
+                                <p class="text-muted mb-0">info@beautyofbeaches.com</p>
+                            </div>
+                        </div>
+                        
+                        <h4 class="fw-bold mt-5 mb-3 text-secondary-blue">Follow Us</h4>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="btn btn-outline-primary social-btn"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="btn btn-outline-primary social-btn"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-primary social-btn"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-primary social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 fade-in">
+                    <div class="contact-card p-5">
+                        <h4 class="fw-bold mb-4 text-primary">Send Us a Message</h4>
+                        <form id="contactForm">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="floatingName" placeholder="Your Name" required>
+                                <label for="floatingName">Your Name</label>
+                                <small class="text-danger" id="span1"></small>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" required>
+                                <label for="floatingInput">Email address</label>
+                                <small class="text-danger" id="span2"></small>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="floatingSubject" placeholder="Subject" required>
+                                <label for="floatingSubject">Subject</label>
+                                <small class="text-danger" id="span4"></small>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <textarea class="form-control" placeholder="Leave a comment here" style="height: 150px" id="floatingTextbox" required></textarea>
+                                <label for="floatingTextbox">Message</label>
+                                <small class="text-danger" id="span3"></small>
+                            </div>
+                            
+                            <div class="text-end pt-3">
+                                <button class="btn btn-submit" type="button" onclick="check()">
+                                    <i class="fas fa-paper-plane me-2"></i> SEND MESSAGE
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="modal fade success-modal" id="form-modal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content text-center p-5">
+                    <h2 class="text-primary mb-3 fw-bold"><i class="fas fa-check-circle me-2"></i> Message Sent!</h2>
+                    <h5 class="text-dark">Thank you for contacting us. We will respond shortly!</h5>
+                    <button class="btn btn-submit mt-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img src="img/Adobe Express - file.png" alt="" width="auto" height="100">
+            <p class="text-white-50">Your ultimate guide to the world's most beautiful beaches. Discover, explore, and plan your perfect coastal getaway.</p>
+            <div class="social-icons mt-4">
+    <a href="https://facebook.com/yourusername" class="me-2" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://twitter.com/yourusername" class="me-2" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com/yourusername" class="me-2" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://pinterest.com/yourusername" class="me-2" target="_blank"><i class="fab fa-pinterest"></i></a>
+</div>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#hero" class="text-white-50">Home</a></li>
+              <li><a href="#zones" class="text-white-50">Zones</a></li>
+              <li><a href="#gallery" class="text-white-50">Gallery</a></li>
+              <li><a href="#ads" class="text-white-50">Advertise</a></li>
+            </ul>
+          </div>
+          
+          <div class="col-md-2">
+            <h5 class="text-white mb-3">Resources</h5>
+            <ul class="list-unstyled">
+              <li><a href="about.html" class="text-white-50">About Us</a></li>
+              <li><a href="contact.html" class="text-white-50">Contact</a></li>
+              <li><a href="feedback.html" class="text-white-50">Feedback</a></li>
+              
+            </ul>
+          </div>
+          
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Newsletter</h5>
+            <p class="text-white-50">Subscribe to receive updates on new beaches and travel tips.</p>
+            <form>
+              <div class="input-group mb-3">
+                <input type="email" class="form-control" placeholder="Your email address" aria-label="Email" aria-describedby="button-addon2">
+                <button class="Subscribe" type="button" id="button-addon2">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="footer-bottom text-center text-white-50 pt-4 mt-4">
+          <p>HMU Travels <br>&copy; 2025 BeautyOfBeaches. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check in case elements are already in view
+        fadeInOnScroll();
+
+        // Contact form validation
+        function check() {
+            const name = document.getElementById("floatingName");
+            const email = document.getElementById("floatingInput");
+            const subject = document.getElementById("floatingSubject");
+            const message = document.getElementById("floatingTextbox");
+            
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.text-danger').forEach(el => el.textContent = '');
+
+            if (name.value.trim() === "") {
+                document.getElementById('span1').textContent = "Name is required.";
+                isValid = false;
+            }
+            
+            if (email.value.trim() === "" || !email.value.includes('@')) {
+                document.getElementById('span2').textContent = "Valid email is required.";
+                isValid = false;
+            }
+            
+            if (subject.value.trim() === "") {
+                document.getElementById('span4').textContent = "Subject is required.";
+                isValid = false;
+            }
+
+            if (message.value.trim() === "") {
+                document.getElementById('span3').textContent = "Message cannot be empty.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show the success modal
+                const modal = new bootstrap.Modal(document.getElementById('form-modal'));
+                modal.show();
+            }
+        }
+
+        // Page navigation simulation (for demo purposes)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL to determine which page to show
+            const urlParams = new URLSearchParams(window.location.search);
+            const page = urlParams.get('page');
+            
+            if (page === 'contact') {
+                document.getElementById('about-page').style.display = 'none';
+                document.getElementById('contact-page').style.display = 'block';
+            }
+            
+            // Add loading animation to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!this.classList.contains('btn-submit')) {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Loading...';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 1500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
